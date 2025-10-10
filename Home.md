@@ -75,9 +75,39 @@ graph LR
     E --> R[Responde OK al cliente]
 
 ```
-Este diagrama representa el flujo de ejecución dentro del ESP32 cuando se recibe una instrucción: procesa la orden, activa los motores, publica en MQTT y detiene el carro una vez finalizado el tiempo indicado.
+Este diagrama representa el flujo de ejecución dentro del ESP32 cuando se recibe una instrucción: procesa la orden, activa los motores, pública en MQTT y detiene el carro una vez finalizado el tiempo indicado.
+
+## Colección Postman
+
+### Metodo GET
+<img width="1153" height="745" alt="image" src="https://github.com/user-attachments/assets/efe0fe2b-ef78-4d4c-a546-128aa16859c6" />
+
+Este endpoint permite verificar el estado actual del vehículo controlado por el ESP32 y confirmar su conectividad dentro de la red WiFi local.
+Es útil para comprobar que el dispositivo está en línea antes de enviar comandos de movimiento.
+
+### Metodo POST
+
+<img width="1158" height="774" alt="image" src="https://github.com/user-attachments/assets/5915b006-4749-4409-b74a-bc93799d7878" />
+
+El comando fue enviado para que el carrito se desplazara hacia la derecha.
+La respuesta "status": "moving" demuestra que la petición fue exitosa y que el sistema está procesando el movimiento, confirmando comunicación estable entre el cliente (Postman) y el servidor.
+
+<img width="1150" height="758" alt="image" src="https://github.com/user-attachments/assets/a4806354-ec79-41b3-b260-6d9c77fafbba" />
+
+Esta solicitud ordena al carrito avanzar hacia adelante a una velocidad constante de 200 durante 2 segundos.
+El estado "moving" nuevamente valida que el comando fue aceptado y ejecutado sin errores, confirmando el correcto funcionamiento del endpoint /move.
+
+<img width="1355" height="814" alt="image" src="https://github.com/user-attachments/assets/bd00bedc-ae8d-4335-a635-6f73a3eba92d" />
+
+En esta prueba se envió una orden para que el carrito girara hacia la izquierda con una velocidad de 200 durante 2 segundos.
+El estado "moving" confirma que el carrito recibió y ejecutó correctamente la instrucción, indicando que los motores están en movimiento.
+
+
 
 ## Conclusión
+
+El sistema logró establecer una comunicación estable entre el cliente (Postman) y el ESP32 mediante solicitudes HTTP tipo POST, lo que permitió controlar los movimientos del carro enviando parámetros como dirección, velocidad y duración. Las respuestas del servidor con el estado "moving" confirman que las órdenes fueron procesadas correctamente, garantizando una interacción efectiva y en tiempo real con el vehículo.
 El proyecto demostró que es posible controlar el carro mediante peticiones HTTP en lugar de Bluetooth, logrando un sistema más estable y fácil de integrar.
+
 El ESP32 actúa como servidor que recibe las instrucciones, controla el movimiento del carro y publica los datos en un broker MQTT, permitiendo monitoreo y comunicación con otros dispositivos.
 En conjunto, se obtuvo una solución funcional, segura y escalable que combina HTTP y MQTT para el control remoto de sistemas IoT.
