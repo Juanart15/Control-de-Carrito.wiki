@@ -5,8 +5,44 @@
 - **Juan Camilo Portocarrero M.**
 
 ## Introducción
-El presente proyecto tiene como objetivo controlar un carro utilizando peticiones HTTP en lugar de Bluetooth, aprovechando la capacidad del ESP32 para manejar comunicación Wi-Fi y recibir comandos desde un servidor HTTP.
-Este enfoque permite un control más flexible, multiplataforma y escalable, además de facilitar la integración con otros sistemas IoT o servicios en la nube.
+El presente proyecto tiene como objetivo controlar un carro utilizando peticiones HTTP en lugar de Bluetooth, aprovechando la capacidad del ESP32 para manejar comunicación Wi-Fi y recibir comandos desde un servidor HTTP. Este enfoque permite un control más flexible, multiplataforma y escalable, facilitando la integración con otros sistemas IoT o servicios en la nube. 
+
+Mientras que las soluciones tradicionales dependen del alcance limitado del Bluetooth, el uso de HTTP ofrece la posibilidad de controlar el vehículo desde cualquier dispositivo conectado a la misma red Wi-Fi, sin necesidad de emparejamiento o configuraciones adicionales. El sistema expone un único endpoint HTTP que recibe instrucciones de movimiento (adelante, atrás, izquierda, derecha), junto con parámetros de velocidad y duración (máximo 5 segundos), para evitar desplazamientos indefinidos en caso de pérdida de conexión. Además, se implementa un endpoint de estado (healthcheck) que permite verificar si el servidor está activo y funcionando correctamente. 
+
+Como extensión, se incluye la conexión del ESP32 a un servidor MQTT, donde las instrucciones recibidas por HTTP se publican en un tema (topic) junto con la dirección IP del cliente que realizó la petición, lo que habilita el monitoreo remoto de las acciones ejecutadas. Este diseño busca demostrar la integración entre protocolos HTTP y MQTT dentro de un mismo entorno IoT, combinando la facilidad de comunicación web con la eficiencia del modelo publicador/suscriptor.
+
+
+## Materiales
+
+Para el desarrollo del proyecto “Control del Carro mediante Peticiones HTTP”, se emplearon los siguientes componentes y herramientas:
+
+### Hardware
+
+- ESP32: microcontrolador con conectividad Wi-Fi integrada, encargado de ejecutar el servidor HTTP y publicar los datos en el broker MQTT.
+
+- Driver L298N: módulo utilizado para controlar los motores de corriente continua (DC) del carro.
+
+- Motores DC: permiten el movimiento del vehículo en las direcciones solicitadas.
+
+- Chasis de carro robótico: estructura base donde se montan los motores, ruedas y componentes electrónicos.
+
+- Fuente de alimentación (batería o power bank): suministra energía al sistema.
+
+- Cables: para la interconexión entre módulos y el ESP32.
+
+### Software
+
+- Arduino IDE: entorno de programación utilizado para cargar el código al ESP32.
+
+- Bibliotecas WiFi y WebServer (ESP32): permiten la creación del servidor HTTP.
+
+- Biblioteca PubSubClient: utilizada para la comunicación con el broker MQTT.
+
+- Broker MQTT (ej. HiveMQ, Mosquitto o Eclipse): servidor encargado de recibir y distribuir los mensajes publicados.
+
+- Postman: herramienta para probar los endpoints HTTP y documentar las peticiones.
+
+- GitHub / Visual Studio Code: para la gestión del código fuente y documentación.
 
 ## Planteamiento del problema
 
