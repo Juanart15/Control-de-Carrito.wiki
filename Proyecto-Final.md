@@ -60,6 +60,9 @@ graph TD;
 
 ### Uso de Memoria
 
+<img width="1476" height="77" alt="image" src="https://github.com/user-attachments/assets/2cc792c6-3cba-4a33-b557-11a25b9c75d8" />
+
+
 ### Librerías utilizadas
 
 A continuación se listan las librerías empleadas para el funcionamiento del firmware del robot:
