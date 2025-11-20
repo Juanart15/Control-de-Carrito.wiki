@@ -56,7 +56,69 @@ graph TD;
 - Una API REST funcional para interactuar con el robot.
 - Una interfaz gráfica intuitiva para el control remoto y monitoreo del robot.
 
-## 7. Conclusión
+## 7. Ejecución del proyecto
+
+### Uso de Memoria
+
+### Librerías utilizadas
+
+A continuación se listan las librerías empleadas para el funcionamiento del firmware del robot:
+
+- **WiFi.h**  
+  Permite la conexión del ESP32 a redes WiFi.
+
+- **PubSubClient.h**  
+  Utilizada para manejar la comunicación MQTT con el broker HiveMQ (publicación y suscripción).
+
+- **ArduinoJson.h**  
+  Se emplea para crear y parsear estructuras JSON que se envían por MQTT.
+
+- **WebServer.h**  
+  Librería integrada para crear un servidor HTTP en el ESP32 (detección de comandos desde el navegador).
+
+- **ESPmDNS.h**  
+  Permite resolver el nombre local del ESP32 en la red mediante mDNS.
+
+- **WiFiClientSecure.h**  
+  Cliente TLS/SSL necesario para la conexión segura MQTT sobre puerto 8883.
+
+- **driver/mcpwm.h**  
+  Utilizada para generar señales PWM precisas para controlar los motores del robot.
+
+- **esp_timer.h**  
+  Permite gestionar timers de alta precisión para el manejo de los sensores.
+
+- **Arduino.h**  
+  Librería base del entorno Arduino, requerida por defecto.
+
+### Endpoints API
+
+### Temas MQTT
+
+Este tópico recibe los comandos enviados a través de la API REST, específicamente mediante Postman u otras herramientas que llamen los endpoints HTTP del ESP32.
+
+<img width="1234" height="816" alt="Captura de pantalla 2025-11-19 231351" src="https://github.com/user-attachments/assets/9ddbc09a-da43-499b-9bd4-c50a5823a4a9" />
+
+Este tópico se utiliza para enviar comandos directos de movimiento desde:
+
+La interfaz gráfica web del proyecto
+
+El propio panel MQTT (HiveMQ Web Client)
+
+<img width="1234" height="817" alt="Captura de pantalla 2025-11-19 231335" src="https://github.com/user-attachments/assets/b43abe92-224d-47a9-9ddc-362f9db35ed5" />
+
+Este tópico es publicado directamente por el ESP32 cada 300 ms.
+Contiene información de:
+
+La distancia medida por el sensor HC-SR04
+
+El estado de alerta (si hay un objeto cerca)
+
+<img width="1221" height="802" alt="Captura de pantalla 2025-11-19 231411" src="https://github.com/user-attachments/assets/4eedfa58-f0f5-4538-bf22-2058f452c040" />
+
+
+
+## 8. Conclusión
 
 El desarrollo de un robot 2WD con detección de obstáculos y control remoto mediante MQTT y API REST representa una integración efectiva de tecnologías clave como la robótica, la comunicación segura y el control remoto. A través de la implementación de un sensor de ultrasonido, se logra la capacidad de detectar obstáculos, mejorando la seguridad del robot y evitando posibles accidentes durante su operación.
 
