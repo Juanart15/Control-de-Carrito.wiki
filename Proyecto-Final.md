@@ -93,6 +93,17 @@ A continuación se listan las librerías empleadas para el funcionamiento del fi
 
 ### Endpoints API
 
+El proyecto incluye una API REST desarrollada en Flask, la cual corre localmente en: http://127.0.0.1:5000
+
+<img width="1209" height="274" alt="Captura de pantalla 2025-11-19 231612" src="https://github.com/user-attachments/assets/139b16a6-2252-419f-9cc1-2d025c929e25" />
+
+Dentro de la API se utilizan dos metodos /move y /healthcheck
+
+<img width="661" height="274" alt="Captura de pantalla 2025-11-19 231629" src="https://github.com/user-attachments/assets/f66f2dd1-7e71-4629-9372-bb7a8f5fab6a" />
+
+<img width="1388" height="824" alt="image" src="https://github.com/user-attachments/assets/0280cccb-aad4-4cb3-9412-6cba70bf2933" />
+
+
 ### Temas MQTT
 
 Este tópico recibe los comandos enviados a través de la API REST, específicamente mediante Postman u otras herramientas que llamen los endpoints HTTP del ESP32.
